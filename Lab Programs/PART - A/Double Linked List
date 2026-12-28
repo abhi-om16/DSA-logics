@@ -1,0 +1,70 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *prev, *next;
+} *head = NULL, *temp;
+
+struct Node* getNode() {
+    struct Node *n = (struct Node*)malloc(sizeof(struct Node));
+    printf("Val: ");
+    scanf("%d", &n->data);
+    n->prev = n->next = NULL;
+    return n;
+}
+
+void insEnd() {
+    struct Node *n = getNode();
+    if (!head) { head = n; return; }
+    for (temp = head; temp->next; temp = temp->next);
+    temp->next = n;
+    n->prev = temp;
+}
+
+void delEnd() {
+    if (!head) { printf("Empty\n"); return; }
+    for (temp = head; temp->next; temp = temp->next);
+    printf("Del: %d\n", temp->data);
+    if (temp == head) head = NULL;
+    else temp->prev->next = NULL;
+    free(temp);
+}
+
+void insFront() {
+    struct Node *n = getNode();
+    if (head) { n->next = head; head->prev = n; }
+    head = n;
+}
+
+void delFront() {
+    if (!head) { printf("Empty\n"); return; }
+    temp = head;
+    printf("Del: %d\n", temp->data);
+    head = head->next;
+    if (head) head->prev = NULL;
+    free(temp);
+}
+
+void display() {
+    int c = 0;
+    for (temp = head; temp; temp = temp->next, c++)
+        printf("%d <-> ", temp->data);
+    printf("NULL (Nodes: %d)\n", c);
+}
+
+int main() {
+    int ch;
+    while (1) {
+        printf("\n1.InsEnd 2.DelEnd 3.InsFront 4.DelFront 5.Disp 6.Exit: ");
+        scanf("%d", &ch);
+        switch (ch) {
+            case 1: insEnd(); break;
+            case 2: delEnd(); break;
+            case 3: insFront(); break;
+            case 4: delFront(); break;
+            case 5: display(); break;
+            case 6: exit(0);
+        }
+    }
+}
