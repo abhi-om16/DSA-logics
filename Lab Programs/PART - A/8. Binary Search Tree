@@ -1,0 +1,76 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+struct Node {
+    int data;
+    struct Node *left, *right;
+};
+
+struct Node* insert(struct Node* root, int value) {
+    if (!root) {
+        root = malloc(sizeof(struct Node));
+        root->data = value;
+        root->left = root->right = NULL;
+    } else if (value < root->data)
+        root->left = insert(root->left, value);
+    else if (value > root->data)
+        root->right = insert(root->right, value);
+    return root;
+}
+
+void inorder(struct Node* root) {
+    if (!root) return;
+    inorder(root->left);
+    printf("%d ", root->data);
+    inorder(root->right);
+}
+
+void preorder(struct Node* root) {
+    if (!root) return;
+    printf("%d ", root->data);
+    preorder(root->left);
+    preorder(root->right);
+}
+
+void postorder(struct Node* root) {
+    if (!root) return;
+    postorder(root->left);
+    postorder(root->right);
+    printf("%d ", root->data);
+}
+
+int search(struct Node* root, int key) {
+    if (!root) return 0;
+    if (root->data == key) return 1;
+    return search(key < root->data ? root->left : root->right, key);
+}
+
+int main() {
+    struct Node* root = NULL;
+    int choice, count, value, key;
+
+    while (1) {
+        printf("\n1.Create  2.Traverse  3.Search  4.Exit\nChoice: ");
+        scanf("%d", &choice);
+
+        if (choice == 1) {
+            root = NULL;
+            printf("Enter count and elements: ");
+            scanf("%d", &count);
+            while (count--) {
+                scanf("%d", &value);
+                root = insert(root, value);
+            }
+        } else if (choice == 2) {
+            printf("Inorder: ");   inorder(root);
+            printf("\nPreorder: ");  preorder(root);
+            printf("\nPostorder: "); postorder(root);
+            printf("\n");
+        } else if (choice == 3) {
+            printf("Enter key: ");
+            scanf("%d", &key);
+            printf(search(root, key) ? "Key Found\n" : "Key Not Found\n");
+        } else if (choice == 4) break;
+    }
+    return 0;
+}
