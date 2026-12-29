@@ -1,0 +1,30 @@
+#include <stdio.h>
+
+int main() {
+    int m, n, k, i, h, t[100]; // m <= 100 since addresses are 2-digit (00-99)
+    
+    printf("Enter hash table size (m) and number of employees (n): ");
+    scanf("%d%d", &m, &n);
+    
+    for (i = 0; i < m; i++) {
+        t[i] = -1;
+    }
+    
+    printf("Enter %d 4-digit employee keys:\n", n);
+    while (n-- && scanf("%d", &k)) {
+        for (i = 0; i < m && t[h = (k % m + i) % m] != -1; i++);
+        
+        if (i < m) {
+            t[h] = k;
+        } else {
+            printf("Hash Table Full! Cannot insert key %d\n", k);
+        }
+    }
+    
+    printf("\nHash Table (Address : Key):\n");
+    for (i = 0; i < m; i++) {
+        printf("%02d : %d\n", i, t[i]); // %02d formats addresses as 2 digits
+    }
+    
+    return 0;
+}
